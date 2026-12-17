@@ -36,7 +36,7 @@ public class RestTestController {
     }
 
     // 3. S3 (파일 업로드/삭제 ) REST
-    @PostMapping("/s3")     // [POST] http://localhost:8080/test/s3 , multipart/form-data , file
+    @PostMapping("/s3")     // [POST] http://localhost:8080/api/s3 , multipart/form-data , file
     public String test4(  MultipartFile file ){
         return restTestService.test4( file );
     }
