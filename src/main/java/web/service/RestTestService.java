@@ -3,9 +3,11 @@ package web.service;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
 import web.model.entity.TestEntity;
 import web.model.repository.TestEntityRepository;
-
+import web.util.FileUtil;
 
 import java.util.List;
 
@@ -15,7 +17,7 @@ import java.util.List;
 public class RestTestService {
 
     private final TestEntityRepository testEntityRepository;
-
+    private final FileUtil fileUtil;
 
     // 2. DB ( RDS ) REST
     public List<TestEntity> test2( String content){
@@ -23,4 +25,8 @@ public class RestTestService {
         return testEntityRepository.findAll();
     }
 
+    // 3. S3 (파일 업로드 ) REST
+    public String test4(  MultipartFile file ){
+        return fileUtil.fileUpload( file );
+    }
 }
