@@ -40,7 +40,6 @@ public class FileUtil {
                     .bucket(bucket) // 버킷명
                     .key(objectKey) // 파일명( uuid )
                     .contentType(multipartFile.getContentType()) // 파일 확장자
-                    .acl(ObjectCannedACL.PUBLIC_READ) // 필요시 접근 권한 설정 (Public Read , PRIVATE : 저장용 )
                     .build();
             // 파일 업로드 실행 (SDK v2)
             s3Client.putObject(putObjectRequest,
