@@ -19,14 +19,14 @@ public class RestTestService {
     private final TestEntityRepository testEntityRepository;
     private final FileUtil fileUtil;
 
-    // 2. DB ( RDS ) REST
-    public List<TestEntity> test2( String content){
+    // 1. DB ( RDS ) REST
+    public List<TestEntity> test1( String content){
         testEntityRepository.save( TestEntity.builder().content( content ).build() );
         return testEntityRepository.findAll();
     }
 
     // 3. S3 (파일 업로드 ) REST
-    public String test4(  MultipartFile file ){
+    public String test3(  MultipartFile file ){
         return fileUtil.fileUpload( file );
     }
 }
